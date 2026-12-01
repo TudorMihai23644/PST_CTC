@@ -1,0 +1,27 @@
+@startuml arhitectura
+title FoodDelivery - Arhitectura sistemului
+
+actor Utilizator
+node "Docker Compose (Cloud VM)" {
+  [Front-end / Postman] as FE
+  [API Gateway\n(Spring Cloud Gateway) :8080] as GW
+  [user-service :8081] as US
+  [restaurant-service :8082] as RS
+  [order-service :8083] as OS
+  [delivery-service :8084] as DS
+  database "MySQL 8\nfood_delivery" as DB
+}
+
+Utilizator --> FE
+FE --> GW : HTTP/REST
+GW --> US : /api/users/**
+GW --> RS : /api/restaurants/**
+GW --> OS : /api/orders/**
+GW --> DS : /api/deliveries/**
+OS --> RS : REST: verifica produse si preturi
+OS --> DS : REST: creeaza livrare
+US --> DB
+RS --> DB
+OS --> DB
+DS --> DB
+@enduml

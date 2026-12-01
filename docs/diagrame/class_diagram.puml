@@ -1,0 +1,132 @@
+@startuml class_diagram
+title FoodDelivery - Diagrama de clase
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+enum Role {
+  CLIENT
+  RESTAURANT_OWNER
+  COURIER
+  ADMIN
+}
+
+enum OrderStatus {
+  CREATED
+  ACCEPTED
+  PREPARING
+  ON_THE_WAY
+  DELIVERED
+  CANCELLED
+}
+
+package "user-service" {
+  class User {
+    - id : Long
+    - email : String
+    - passwordHash : String
+    - firstName : String
+    - lastName : String
+    - phone : String
+    - role : Role
+    + register() : void
+    + login(email, password) : String
+  }
+
+  class Address {
+    - id : Long
+    - street : String
+    - city : String
+    - details : String
+    - isDefault : boolean
+  }
+}
+
+package "restaurant-service" {
+  class Restaurant {
+    - id : Long
+    - ownerId : Long
+    - name : String
+    - address : String
+    - isOpen : boolean
+    + open() : void
+    + close() : void
+  }
+
+  class Category {
+    - id : Long
+    - name : String
+  }
+
+  class MenuItem {
+    - id : Long
+    - name : String
+    - description : String
+    - price : BigDecimal
+    - isAvailable : boolean
+    + changePrice(price) : void
+  }
+}
+
+package "order-service" {
+  class Order {
+    - id : Long
+    - clientId : Long
+    - restaurantId : Long
+    - status : OrderStatus
+    - totalPrice : BigDecimal
+    - createdAt : LocalDateTime
+    + addItem(item, qty) : void
+    + calculateTotal() : BigDecimal
+    + cancel() : void
+  }
+
+  class OrderItem {
+    - menuItemId : Long
+    - quantity : int
+    - unitPrice : BigDecimal
+    + subtotal() : BigDecimal
+  }
+
+  class Payment {
+    - id : Long
+    - amount : BigDecimal
+    - method : String
+    - status : String
+    + pay() : boolean
+    + refund() : void
+  }
+}
+
+package "delivery-service" {
+  class Delivery {
+    - id : Long
+    - orderId : Long
+    - courierId : Long
+    - status : String
+    + assignCourier(courierId) : void
+    + markPickedUp() : void
+    + markDelivered() : void
+  }
+}
+
+class Review {
+  - id : Long
+  - rating : int
+  - comment : String
+}
+
+User "1" *-- "0..*" Address : are >
+User "1" -- "0..*" Restaurant : detine >
+Restaurant "1" *-- "0..*" MenuItem : meniu >
+Category "1" o-- "0..*" MenuItem
+User "1" -- "0..*" Order : plaseaza >
+Restaurant "1" -- "0..*" Order : primeste >
+Order "1" *-- "1..*" OrderItem
+OrderItem "0..*" --> "1" MenuItem
+Order "1" -- "1" Payment
+Order "1" -- "0..1" Delivery
+User "1" -- "0..*" Delivery : curier >
+Order "1" -- "0..1" Review
+User ..> Role
+Order ..> OrderStatus
+@enduml

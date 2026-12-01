@@ -10,7 +10,7 @@ Aplicație de livrare de mâncare bazată pe microservicii Spring Boot (proiect 
 db/schema.sql                    structura bazei de date (MySQL)
 db/seed.sql                      date de test
 docs/raport_tehnic.md            raportul tehnic (proiectare + arhitectură)
-docs/diagrame/*.puml             diagrama de clase, use case, arhitectură (PlantUML)
+docs/diagrame/*.puml + *.png     diagrama de clase, use case, arhitectură (PlantUML + imagini)
 ```
 
 ## Baza de date

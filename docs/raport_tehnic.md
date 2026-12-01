@@ -13,11 +13,11 @@ Backend-ul este împărțit în microservicii Spring Boot care comunică prin RE
 
 ## 2. Modul de dezvoltare ales: Agile (Scrum)
 
-Am ales Scrum pentru că suntem o echipă mică (3 persoane) și cerințele se mai schimbă pe parcurs, după fiecare întâlnire de laborator. Cu Waterfall ar fi trebuit să avem totul stabilit de la început, ceea ce nu e cazul la noi.
+Am ales Scrum pentru că suntem o echipă mică (3 persoane) și cerințele se mai schimbă pe parcurs, pe măsură ce vedem ce funcționează. Cu Waterfall ar fi trebuit să avem totul stabilit de la început, ceea ce nu e cazul la noi.
 
 Cum lucrăm concret:
 
-- **Sprinturi de o săptămână**, legate de ședințele de laborator. La fiecare ședință arătăm ce am terminat.
+- **Sprinturi de o săptămână.** La finalul fiecăruia avem o parte din aplicație care merge și poate fi arătată.
 - **Product backlog** ținut în GitHub Projects (sau Issues). Fiecare funcționalitate e un issue, de exemplu „plasare comandă" sau „listare restaurante".
 - **Sprint planning** la începutul săptămânii: alegem din backlog ce intră în sprint și cine se ocupă.
 - **Daily** scurt pe chat (WhatsApp/Discord): ce am făcut, ce urmează, unde ne-am blocat.
@@ -41,7 +41,7 @@ Pe scurt, ce înseamnă fiecare rol la noi:
 - **Scrum Master**: organizează sprinturile, ține daily-ul și se asigură că nimeni nu rămâne blocat.
 - **Product Owner**: decide ce funcționalități intră și în ce ordine, și ține backlog-ul la zi.
 - **Technical Lead**: ia deciziile tehnice (versiuni, structura proiectului, cum comunică serviciile) și verifică codul.
-- **Project Manager**: urmărește termenele de la laborator, predă rapoartele și ține legătura cu profesorul.
+- **Project Manager**: urmărește termenele, se ocupă de documentație și rapoarte și vede ca predările să fie la timp.
 
 ## 4. Structura bazei de date
 

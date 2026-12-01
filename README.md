@@ -19,3 +19,14 @@ docs/diagrame/*.puml + *.png     diagrama de clase, use case, arhitectură (Plan
 mysql -u root -p < db/schema.sql
 mysql -u root -p < db/seed.sql
 ```
+
+## Diagrame
+
+### Arhitectura sistemului
+![Arhitectura sistemului](docs/diagrame/arhitectura.png)
+
+### Diagrama de clase
+![Diagrama de clase](docs/diagrame/class_diagram.png)
+
+### Diagrama use case
+![Diagrama use case](docs/diagrame/use_case_diagram.png)

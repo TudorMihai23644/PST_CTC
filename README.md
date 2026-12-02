@@ -22,6 +22,9 @@ mysql -u root -p < db/seed.sql
 
 ## Diagrame
 
+### Baza de date
+![Structura bazei de date](docs/diagrame/baza_de_date.png)
+
 ### Arhitectura sistemului
 ![Arhitectura sistemului](docs/diagrame/arhitectura.png)
 

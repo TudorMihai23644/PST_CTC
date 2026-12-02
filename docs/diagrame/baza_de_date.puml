@@ -1,0 +1,117 @@
+@startuml baza_de_date
+title FoodDelivery - Structura bazei de date (MySQL, food_delivery)
+hide circle
+skinparam linetype ortho
+
+entity users {
+  * id : BIGINT <<PK>>
+  --
+  * email : VARCHAR(255) <<UNIQUE>>
+  * password_hash : VARCHAR(255)
+  * first_name : VARCHAR(100)
+  * last_name : VARCHAR(100)
+  phone : VARCHAR(20)
+  * role : ENUM(CLIENT, RESTAURANT_OWNER, COURIER, ADMIN)
+  * created_at : TIMESTAMP
+}
+
+entity addresses {
+  * id : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK>>
+  * street : VARCHAR(255)
+  * city : VARCHAR(100)
+  details : VARCHAR(255)
+  * is_default : BOOLEAN
+}
+
+entity restaurants {
+  * id : BIGINT <<PK>>
+  --
+  * owner_id : BIGINT <<FK>>
+  * name : VARCHAR(150)
+  * address : VARCHAR(255)
+  phone : VARCHAR(20)
+  * is_open : BOOLEAN
+  * created_at : TIMESTAMP
+}
+
+entity categories {
+  * id : BIGINT <<PK>>
+  --
+  * name : VARCHAR(100) <<UNIQUE>>
+}
+
+entity menu_items {
+  * id : BIGINT <<PK>>
+  --
+  * restaurant_id : BIGINT <<FK>>
+  category_id : BIGINT <<FK>>
+  * name : VARCHAR(150)
+  description : VARCHAR(500)
+  * price : DECIMAL(8,2)
+  * is_available : BOOLEAN
+}
+
+entity orders {
+  * id : BIGINT <<PK>>
+  --
+  * client_id : BIGINT <<FK>>
+  * restaurant_id : BIGINT <<FK>>
+  * address_id : BIGINT <<FK>>
+  * status : ENUM(CREATED, ACCEPTED, PREPARING,\n  ON_THE_WAY, DELIVERED, CANCELLED)
+  * total_price : DECIMAL(10,2)
+  * created_at : TIMESTAMP
+}
+
+entity order_items {
+  * order_id : BIGINT <<PK, FK>>
+  * menu_item_id : BIGINT <<PK, FK>>
+  --
+  * quantity : INT
+  * unit_price : DECIMAL(8,2)
+}
+
+entity payments {
+  * id : BIGINT <<PK>>
+  --
+  * order_id : BIGINT <<FK, UNIQUE>>
+  * amount : DECIMAL(10,2)
+  * method : ENUM(CARD, CASH)
+  * status : ENUM(PENDING, PAID, FAILED, REFUNDED)
+  paid_at : TIMESTAMP
+}
+
+entity deliveries {
+  * id : BIGINT <<PK>>
+  --
+  * order_id : BIGINT <<FK, UNIQUE>>
+  courier_id : BIGINT <<FK>>
+  * status : ENUM(WAITING, PICKED_UP, DELIVERED)
+  picked_up_at : TIMESTAMP
+  delivered_at : TIMESTAMP
+}
+
+entity reviews {
+  * id : BIGINT <<PK>>
+  --
+  * order_id : BIGINT <<FK, UNIQUE>>
+  * rating : TINYINT (1-5)
+  comment : VARCHAR(500)
+  * created_at : TIMESTAMP
+}
+
+users ||--o{ addresses
+users ||--o{ restaurants : owner_id
+users ||--o{ orders : client_id
+users |o--o{ deliveries : courier_id
+restaurants ||--o{ menu_items
+categories |o--o{ menu_items
+restaurants ||--o{ orders
+addresses ||--o{ orders
+orders ||--|{ order_items
+menu_items ||--o{ order_items
+orders ||--|| payments
+orders ||--o| deliveries
+orders ||--o| reviews
+@enduml

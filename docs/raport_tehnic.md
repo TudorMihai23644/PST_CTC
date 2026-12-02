@@ -45,7 +45,7 @@ Pe scurt, ce înseamnă fiecare rol la noi:
 
 ## 4. Structura bazei de date
 
-Folosim **MySQL 8**. Scriptul complet este în [`db/schema.sql`](../db/schema.sql), iar câteva date de test sunt în [`db/seed.sql`](../db/seed.sql).
+Folosim **MySQL 8**. Scriptul complet este în `db/schema.sql`, iar câteva date de test sunt în `db/seed.sql`.
 
 Am pus toate tabelele într-o singură bază (`food_delivery`), ca să fie ușor de pornit și de verificat. Totuși, fiecare serviciu are tabelele lui și nu le atinge pe ale altora. Dacă un serviciu are nevoie de date de la altul, le cere prin REST.
 

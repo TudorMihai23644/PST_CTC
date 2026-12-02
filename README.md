@@ -9,6 +9,7 @@ Aplicație de livrare de mâncare bazată pe microservicii Spring Boot (proiect 
 ```
 db/schema.sql                    structura bazei de date (MySQL)
 db/seed.sql                      date de test
+db/genereaza_diagrama.py         diagrama bazei de date generata din MySQL
 docs/raport_tehnic.md            raportul tehnic (proiectare + arhitectură)
 docs/diagrame/*.puml + *.png     diagrama de clase, use case, arhitectură (PlantUML + imagini)
 ```
@@ -20,10 +21,16 @@ mysql -u root -p < db/schema.sql
 mysql -u root -p < db/seed.sql
 ```
 
+Diagrama bazei de date (necesita Graphviz):
+
+```bash
+python3 db/genereaza_diagrama.py | dot -Tpng -o docs/diagrame/baza_de_date_mysql.png
+```
+
 ## Diagrame
 
 ### Baza de date
-![Structura bazei de date](docs/diagrame/baza_de_date.png)
+![Structura bazei de date](docs/diagrame/baza_de_date_mysql.png)
 
 ### Arhitectura sistemului
 ![Arhitectura sistemului](docs/diagrame/arhitectura.png)

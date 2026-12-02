@@ -49,9 +49,7 @@ Folosim **MySQL 8**. Scriptul complet este în [`db/schema.sql`](../db/schema.sq
 
 Am pus toate tabelele într-o singură bază (`food_delivery`), ca să fie ușor de pornit și de verificat. Totuși, fiecare serviciu are tabelele lui și nu le atinge pe ale altora. Dacă un serviciu are nevoie de date de la altul, le cere prin REST.
 
-![Structura bazei de date](diagrame/baza_de_date_mysql.png)
-
-Diagrama e generată direct din MySQL: am rulat `db/schema.sql`, iar scriptul [`db/genereaza_diagrama.py`](../db/genereaza_diagrama.py) citește tabelele, coloanele și cheile din `information_schema` și desenează relațiile.
+![Structura bazei de date](diagrame/baza_de_date.png)
 
 ### Tabele
 

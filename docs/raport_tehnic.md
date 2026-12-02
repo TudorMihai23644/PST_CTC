@@ -93,8 +93,6 @@ Schema e testată: `schema.sql` și `seed.sql` rulează fără erori, iar un `JO
 
 ## 5. Arhitectura sistemului
 
-Diagrama: [`docs/diagrame/arhitectura.puml`](diagrame/arhitectura.puml)
-
 ![Arhitectura sistemului](diagrame/arhitectura.png)
 
 ```
@@ -138,8 +136,6 @@ Fiecare serviciu e un proiect Spring Boot separat (Spring Web, Spring Data JPA, 
 
 ## 6. Diagrama de clase
 
-Fișier: [`docs/diagrame/class_diagram.puml`](diagrame/class_diagram.puml)
-
 ![Diagrama de clase](diagrame/class_diagram.png)
 
 Clasele sunt grupate pe microservicii și corespund tabelelor din baza de date:
@@ -151,8 +147,6 @@ Clasele sunt grupate pe microservicii și corespund tabelelor din baza de date:
 - `Role` și `OrderStatus` sunt enum-uri.
 
 ## 7. Diagrama use case
-
-Fișier: [`docs/diagrame/use_case_diagram.puml`](diagrame/use_case_diagram.puml)
 
 ![Diagrama use case](diagrame/use_case_diagram.png)
 
